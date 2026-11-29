@@ -20,6 +20,7 @@ import GroupScreen from "@/components/group-screen"
 import EarnMoreScreen from "@/components/earn-more-screen"
 import UpgradeScreen from "@/components/upgrade-screen"
 import HistoryScreen from "@/components/history-screen"
+import ServicesScreen from "@/components/services-screen"
 
 export default function PaygoApp() {
   const [currentScreen, setCurrentScreen] = useState<
@@ -30,6 +31,7 @@ export default function PaygoApp() {
     | "onboarding"
     | "welcome"
     | "dashboard"
+    | "services"
     | "buyPayId"
     | "transfer"
     | "airtime"
@@ -119,6 +121,24 @@ export default function PaygoApp() {
 
   const handleProfile = () => {
     setCurrentScreen("profile")
+  }
+
+  const handleServices = () => {
+    setCurrentScreen("services")
+  }
+
+  const handleSaveProfile = (name: string) => {
+    const updated = { ...(userData || { email: "" }), name }
+    if (typeof window !== "undefined") {
+      localStorage.setItem("currentUser", JSON.stringify(updated))
+      const registeredUsers = JSON.parse(localStorage.getItem("registeredUsers") || "[]")
+      const userIndex = registeredUsers.findIndex((user: { email: string }) => user.email === updated.email)
+      if (userIndex >= 0) {
+        registeredUsers[userIndex] = { ...registeredUsers[userIndex], name }
+        localStorage.setItem("registeredUsers", JSON.stringify(registeredUsers))
+      }
+    }
+    setUserData(updated)
   }
 
   const handleSupport = () => {
@@ -223,7 +243,10 @@ export default function PaygoApp() {
           onEarnMore={handleEarnMore}
           onUpgrade={handleUpgrade}
           onHistory={handleHistory}
+          onServices={handleServices}
         />
+      ) : currentScreen === "services" ? (
+        <ServicesScreen onBack={handleBackToDashboard} onBuyPayId={handleBuyPayId} onTransfer={handleTransfer} onAirtime={handleAirtime} onData={handleData} onWatch={handleWatch} onGroup={handleGroup} onEarnMore={handleEarnMore} onUpgrade={handleUpgrade} />
       ) : currentScreen === "buyPayId" ? (
         <BuyPayIdScreen
           userName={userData?.name || "User"}
@@ -243,11 +266,13 @@ export default function PaygoApp() {
       ) : currentScreen === "history" ? (
         <HistoryScreen transactions={withdrawalHistory} onBack={handleBackToDashboard} />
       ) : currentScreen === "profile" ? (
-        <ProfileScreen
-          userName={userData?.name || "User"}
-          userEmail={userData?.email || ""}
-          onBack={handleBackToDashboard}
-        />
+  <ProfileScreen
+  userName={userData?.name || "User"}
+  userEmail={userData?.email || ""}
+  onBack={handleBackToDashboard}
+  onLogout={handleLogout}
+  onSaveProfile={handleSaveProfile}
+  />
       ) : currentScreen === "support" ? (
         <SupportScreen onBack={handleBackToDashboard} />
       ) : currentScreen === "group" ? (

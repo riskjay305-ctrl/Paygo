@@ -8,7 +8,7 @@ interface WelcomeScreenProps {
 
 export default function WelcomeScreen({ onContinueToDashboard }: WelcomeScreenProps) {
   const handleJoinWhatsApp = () => {
-    window.open("https://chat.whatsapp.com/BeaxPL8AzFFEmfl5HsiWH9?s=cl&p=a&mlu=4&ilr=4&iam=2", "_blank")
+    window.open("https://chat.whatsapp.com/Fhk33zd5cOBLeTJUDC9SSO?s=cl&p=a&iam=2", "_blank")
   }
 
   return (
@@ -31,18 +31,13 @@ export default function WelcomeScreen({ onContinueToDashboard }: WelcomeScreenPr
         </div>
 
         <div className="w-full max-w-sm rounded-[28px] border border-white/50 bg-white p-6 text-center shadow-[0_24px_70px_rgba(2,16,80,0.28)]">
-          <h2 className="text-2xl font-bold text-blue-700 mb-6">Welcome to PayGo!</h2>
-
-          <div className="space-y-3 mb-6">
-            <p className="text-gray-600 text-base leading-relaxed">
-              As a new user, you'll receive a generous welcome bonus of
-            </p>
-
-            <div className="text-3xl font-bold text-blue-700 my-4">₦180,000</div>
-
-            <p className="text-gray-600 text-base leading-relaxed">
-              which can be withdrawn at any time. Yes, you read that right - it's yours to keep!
-            </p>
+          <p className="text-xs font-bold uppercase tracking-[0.18em] text-blue-600">Your money, moving forward</p>
+          <h2 className="mt-2 text-2xl font-black text-slate-950">Welcome to PAYgO</h2>
+          <p className="mt-3 text-sm leading-relaxed text-slate-600">A simpler way to manage your everyday payments, stay on top of your activity, and access PAYgO services.</p>
+          <div className="my-5 grid grid-cols-3 gap-2 text-left">
+            <div className="rounded-2xl bg-blue-50 p-3"><span className="block text-xs font-bold text-blue-800">Secure</span><span className="mt-1 block text-[10px] text-slate-500">Account access</span></div>
+            <div className="rounded-2xl bg-cyan-50 p-3"><span className="block text-xs font-bold text-cyan-800">Simple</span><span className="mt-1 block text-[10px] text-slate-500">Useful services</span></div>
+            <div className="rounded-2xl bg-violet-50 p-3"><span className="block text-xs font-bold text-violet-800">Helpful</span><span className="mt-1 block text-[10px] text-slate-500">Support when needed</span></div>
           </div>
 
           {/* Continue Button */}
