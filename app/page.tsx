@@ -256,7 +256,7 @@ export default function PaygoApp() {
       ) : currentScreen === "transfer" ? (
         <TransferScreen onBack={handleBackToDashboard} onSuccess={handleTransactionSuccess} userBalance={userBalance} />
       ) : currentScreen === "airtime" ? (
-        <AirtimeScreen onBack={handleBackToDashboard} onSuccess={handleTransactionSuccess} userBalance={userBalance} />
+        <AirtimeScreen onBack={handleBackToDashboard} onSuccess={handleTransactionSuccess} />
       ) : currentScreen === "data" ? (
         <DataScreen onBack={handleBackToDashboard} onSuccess={handleTransactionSuccess} />
       ) : currentScreen === "watch" ? (
