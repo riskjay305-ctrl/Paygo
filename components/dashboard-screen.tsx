@@ -19,6 +19,8 @@ import {
   Users,
   UserRound,
   WalletCards,
+  LayoutGrid,
+  TriangleAlert,
 } from "lucide-react"
 import { useState, useEffect } from "react"
 
@@ -45,6 +47,7 @@ interface DashboardScreenProps {
   onEarnMore: () => void
   onUpgrade: () => void
   onHistory: () => void
+  onServices: () => void
 }
 
 export default function DashboardScreen({
@@ -63,6 +66,7 @@ export default function DashboardScreen({
   onEarnMore,
   onUpgrade,
   onHistory,
+  onServices,
 }: DashboardScreenProps) {
   const [balanceVisible, setBalanceVisible] = useState(true)
   const [currentPromoIndex, setCurrentPromoIndex] = useState(0)
@@ -122,7 +126,7 @@ export default function DashboardScreen({
   }
 
   const handleJoinWhatsApp = () => {
-    window.open("https://chat.whatsapp.com/BeaxPL8AzFFEmfl5HsiWH9?s=cl&p=a&mlu=4&ilr=4&iam=2", "_blank")
+    window.open("https://chat.whatsapp.com/Fhk33zd5cOBLeTJUDC9SSO?s=cl&p=a&iam=2", "_blank")
   }
 
   return (
@@ -131,19 +135,15 @@ export default function DashboardScreen({
       <div className="absolute -right-20 top-32 h-72 w-72 rounded-full bg-cyan-400/20 blur-3xl" />
 
       {showPaymentWarning && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-          <div className="bg-white rounded-2xl p-6 mx-4 max-w-sm w-full">
-            <h3 className="text-lg font-semibold text-gray-800 mb-4 text-center">Payment Warning</h3>
-            <p className="text-gray-600 text-center mb-6">
-              Please ensure you complete your payment within the specified time limit to avoid transaction failure.
-            </p>
-            <Button
-              onClick={() => setShowPaymentWarning(false)}
-              className="w-full bg-gradient-to-r from-purple-600 to-orange-500 hover:from-purple-700 hover:to-orange-600 text-white"
-            >
-              I understand
-            </Button>
-          </div>
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm" role="presentation">
+          <section role="alertdialog" aria-modal="true" aria-labelledby="payment-warning-title" className="w-full max-w-sm animate-in fade-in zoom-in-95 rounded-[28px] border border-slate-100 bg-white p-5 shadow-2xl duration-200">
+            <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-100 text-amber-700"><TriangleAlert className="h-6 w-6" /></div>
+            <p className="text-[10px] font-bold uppercase tracking-[0.17em] text-amber-700">Account notice</p>
+            <h3 id="payment-warning-title" className="mt-1 text-xl font-black text-slate-950">Payment timing matters</h3>
+            <p className="mt-2 text-sm leading-relaxed text-slate-600">Please complete your payment within the specified time limit to avoid transaction failure. Check that the payment details are correct before confirming.</p>
+            <div className="mt-4 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-xs leading-relaxed text-amber-900">Never share your password, PIN, or one-time verification code with anyone.</div>
+            <Button onClick={() => setShowPaymentWarning(false)} className="mt-5 h-11 w-full rounded-xl bg-gradient-to-r from-[#123fc1] to-[#5422ce] font-bold text-white">I understand</Button>
+          </section>
         </div>
       )}
 
@@ -562,12 +562,12 @@ export default function DashboardScreen({
       )}
 
       <div className="fixed inset-x-3 bottom-4 z-40 mx-auto max-w-lg rounded-3xl border border-slate-200 bg-white/95 p-2 shadow-[0_16px_40px_rgba(16,38,103,0.2)] backdrop-blur-md sm:inset-x-auto sm:w-[440px]">
-        <div className="grid grid-cols-4 items-center gap-1">
-          <a href="#top" className="flex flex-col items-center gap-1 rounded-2xl bg-blue-50 py-2 text-blue-700"><Home className="h-5 w-5" /><span className="text-[10px] font-bold">Home</span></a>
-          <button onClick={onHistory} className="flex flex-col items-center gap-1 rounded-2xl py-2 text-slate-500 hover:bg-slate-50"><History className="h-5 w-5" /><span className="text-[10px] font-semibold">History</span></button>
-          <button onClick={onTransfer} className="flex flex-col items-center gap-1 rounded-2xl py-2 text-slate-500 hover:bg-slate-50"><ArrowUpRight className="h-5 w-5" /><span className="text-[10px] font-semibold">Withdraw</span></button>
-          <button onClick={onSupport} className="flex flex-col items-center gap-1 rounded-2xl py-2 text-slate-500 hover:bg-slate-50"><Headphones className="h-5 w-5" /><span className="text-[10px] font-semibold">Support</span></button>
-        </div>
+        <nav aria-label="Main navigation" className="grid grid-cols-4 items-center gap-1">
+          <a href="#top" aria-current="page" className="flex flex-col items-center gap-1 rounded-2xl bg-blue-50 py-2 text-blue-700"><Home className="h-5 w-5" /><span className="text-[10px] font-bold">Home</span></a>
+          <button onClick={onServices} className="flex flex-col items-center gap-1 rounded-2xl py-2 text-slate-500 transition hover:bg-slate-50 hover:text-blue-700"><LayoutGrid className="h-5 w-5" /><span className="text-[10px] font-semibold">Services</span></button>
+          <button onClick={onSupport} className="flex flex-col items-center gap-1 rounded-2xl py-2 text-slate-500 transition hover:bg-slate-50 hover:text-blue-700"><Headphones className="h-5 w-5" /><span className="text-[10px] font-semibold">Support</span></button>
+          <button onClick={onProfile} className="flex flex-col items-center gap-1 rounded-2xl py-2 text-slate-500 transition hover:bg-slate-50 hover:text-blue-700"><UserRound className="h-5 w-5" /><span className="text-[10px] font-semibold">Profile</span></button>
+        </nav>
       </div>
       <button onClick={handleJoinWhatsApp} aria-label="Join PAYgO WhatsApp group" className="fixed bottom-24 right-4 z-40 flex h-12 w-12 items-center justify-center rounded-full bg-green-500 shadow-lg transition-transform hover:scale-105 sm:right-6">
         <img src="/images/images-20-2819-29.jpeg" alt="WhatsApp" className="h-7 w-7 rounded-full" />

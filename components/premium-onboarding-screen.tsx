@@ -86,78 +86,90 @@ export default function PremiumOnboardingScreen({ onSkip, onGetStarted }: Premiu
   const isLastScreen = currentScreen === screens.length - 1
 
   return (
-    <div className="w-full h-screen bg-gradient-to-b from-purple-50 to-white flex flex-col">
+    <div className="relative flex min-h-[100svh] w-full flex-col overflow-hidden bg-[#101a3b] text-white">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(68,93,229,0.4),transparent_45%),radial-gradient(ellipse_at_bottom_left,rgba(24,193,165,0.18),transparent_40%)]" />
+      <div aria-hidden="true" className="pointer-events-none absolute -right-24 top-1/3 h-72 w-72 rounded-full border border-white/10" />
+      <div aria-hidden="true" className="pointer-events-none absolute -right-12 top-[38%] h-48 w-48 rounded-full border border-white/10" />
+
+      <header className="relative z-10 mx-auto flex w-full max-w-6xl items-center justify-between px-5 py-5 sm:px-8">
+        <div className="flex items-center gap-3">
+          <div className="grid h-11 w-11 place-items-center rounded-2xl bg-white text-lg font-black text-[#18265c] shadow-lg shadow-black/20">P</div>
+          <div className="leading-tight">
+            <p className="text-sm font-extrabold tracking-[0.18em]">PAYgO</p>
+            <p className="mt-1 text-[9px] font-semibold tracking-[0.24em] text-blue-200">LIMITED</p>
+          </div>
+        </div>
+        <p className="hidden text-xs font-semibold uppercase tracking-[0.2em] text-blue-200 sm:block">Your financial space</p>
+      </header>
+
       {/* Content Area - Ultra Compact Layout */}
-      <div className="flex-1 flex flex-col items-center justify-center px-5 pt-6 pb-28">
-        {/* Illustration - Small size */}
-        <div className="mb-3 animate-fade-in">
-          {screen.illustration}
+      <main className="relative z-10 mx-auto grid w-full max-w-6xl flex-1 items-center gap-8 px-5 pb-28 pt-4 sm:px-8 lg:grid-cols-[1fr_0.8fr] lg:pb-12">
+        <section className="mx-auto w-full max-w-xl animate-fade-in text-center lg:mx-0 lg:text-left">
+          <p className="mb-4 inline-flex items-center rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-blue-100">
+            Account setup <span className="mx-2 text-white/40">/</span> {String(currentScreen + 1).padStart(2, "0")} of {String(screens.length).padStart(2, "0")}
+          </p>
+          {/* Illustration - Small size */}
+          <div className="mb-5 flex justify-center lg:hidden" aria-hidden="true">{screen.illustration}</div>
+          {/* Title - Compact font size */}
+          <h1 className="mb-3 text-3xl font-bold leading-tight tracking-tight text-white sm:text-4xl">{screen.title}</h1>
+          {/* Description - Small font with tight spacing */}
+          <p className="mx-auto max-w-md text-sm leading-6 text-blue-100/80 sm:text-base lg:mx-0">{screen.description}</p>
+
+          {/* Page Indicator - Tight spacing */}
+          <div className="mt-7 flex justify-center gap-2 lg:justify-start" role="group" aria-label={`Onboarding step ${currentScreen + 1} of ${screens.length}`}>
+            {screens.map((_, index) => (
+              <span
+                key={index}
+                aria-current={index === currentScreen ? "step" : undefined}
+                className={`h-1.5 rounded-full transition-all duration-300 ${index === currentScreen ? "w-9 bg-teal-300" : "w-2 bg-white/30"}`}
+              />
+            ))}
+          </div>
+        </section>
+
+        <div className="hidden min-h-64 items-center justify-center lg:flex">
+          <div className="grid h-56 w-56 place-items-center rounded-[2.5rem] border border-white/15 bg-white/[0.07] shadow-2xl shadow-black/20 backdrop-blur-sm [&>div]:!h-28 [&>div]:!w-28 [&>div]:!rounded-[2rem] [&_svg]:!h-12 [&_svg]:!w-12">
+            {screen.illustration}
+          </div>
         </div>
-
-        {/* Title - Compact font size */}
-        <h2 className="text-lg font-bold text-gray-900 text-center mb-2">
-          {screen.title}
-        </h2>
-
-        {/* Description - Small font with tight spacing */}
-        <p className="text-xs text-gray-600 text-center leading-tight max-w-xs mb-4">
-          {screen.description}
-        </p>
-
-        {/* Page Indicator - Tight spacing */}
-        <div className="flex gap-1 mb-4">
-          {screens.map((_, index) => (
-            <div
-              key={index}
-              className={`h-1 rounded-full transition-all duration-300 ${
-                index === currentScreen
-                  ? "bg-gradient-to-r from-purple-600 to-orange-500 w-5"
-                  : "bg-gray-300 w-1"
-              }`}
-            />
-          ))}
-        </div>
-      </div>
+      </main>
 
       {/* Fixed Bottom Navigation - Compact */}
-      <div className="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 px-5 py-3">
-        <div className="flex items-center justify-between gap-2">
+      <footer className="fixed inset-x-0 bottom-0 z-20 border-t border-white/10 bg-[#101a3b]/90 px-4 py-3 backdrop-blur-xl sm:px-8 sm:py-4 lg:static lg:border-0 lg:bg-transparent lg:px-8 lg:pb-7">
+        <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-3">
           {/* Back Button */}
           <button
+            type="button"
             onClick={handleBack}
             disabled={currentScreen === 0}
-            className="flex items-center justify-center w-8 h-8 rounded-lg border border-gray-300 disabled:opacity-40 disabled:cursor-not-allowed hover:bg-gray-50 transition-colors"
+            aria-label="Previous onboarding step"
+            className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-white/15 text-white transition hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-35"
           >
-            <ChevronLeft className="w-4 h-4 text-gray-600" />
+            <ChevronLeft className="h-5 w-5" aria-hidden="true" />
           </button>
 
           {/* Skip Button */}
           <button
+            type="button"
             onClick={handleSkip}
-            className="text-xs font-medium text-gray-600 hover:text-gray-900 transition-colors px-2 py-1.5"
+            className="rounded-xl px-4 py-3 text-sm font-semibold text-blue-100 transition hover:bg-white/10 hover:text-white"
           >
             Skip
           </button>
 
           {/* Next Button */}
           <button
-            onClick={handleNext}
-            className="flex items-center justify-center w-8 h-8 rounded-lg bg-gradient-to-r from-purple-600 to-orange-500 hover:shadow-lg transition-shadow"
+            type="button"
+            onClick={isLastScreen ? handleGetStarted : handleNext}
+            className="flex min-w-36 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-500 px-5 py-3 text-sm font-bold text-white shadow-lg shadow-blue-950/30 transition hover:brightness-110"
           >
-            <ChevronRight className="w-4 h-4 text-white" />
+            {isLastScreen ? "Get Started" : "Continue"}
+            <ChevronRight className="h-4 w-4" aria-hidden="true" />
           </button>
 
           {/* Get Started Button - Last Screen */}
-          {isLastScreen && (
-            <button
-              onClick={handleGetStarted}
-              className="flex-1 bg-gradient-to-r from-purple-600 to-orange-500 text-white font-semibold text-sm py-2 rounded-lg hover:shadow-lg transition-shadow ml-2"
-            >
-              Get Started
-            </button>
-          )}
         </div>
-      </div>
+      </footer>
     </div>
   )
 }

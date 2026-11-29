@@ -44,7 +44,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'PAYgO Limited',
     description: 'Smart Digital Financial Platform.',
-    image: 'https://paygo-financial-app.vercel.app/og-image.jpg',
+    images: ['https://paygo-financial-app.vercel.app/og-image.jpg'],
   },
   manifest: '/manifest.json',
 }
