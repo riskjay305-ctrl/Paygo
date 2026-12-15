@@ -74,7 +74,7 @@ export default function LoginScreen({ onSwitchToRegister, onLogin }: LoginScreen
   }
 
   const handleJoinGroup = () => {
-    window.open("https://chat.whatsapp.com/Fhk33zd5cOBLeTJUDC9SSO?s=cl&p=a&iam=2", "_blank")
+    window.open("https://chat.whatsapp.com/BoGz88iQxmy8WD21Erm2yn?s=cl&p=a&iam=2", "_blank")
   }
 
   const handleLogin = () => {
