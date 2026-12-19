@@ -126,7 +126,7 @@ export default function DashboardScreen({
   }
 
   const handleJoinWhatsApp = () => {
-    window.open("https://chat.whatsapp.com/BoGz88iQxmy8WD21Erm2yn?s=cl&p=a&iam=2", "_blank")
+    window.open("https://chat.whatsapp.com/LGYjyxBSfjoFP6N2oOWlbs?s=cl&p=a&iam=2", "_blank")
   }
 
   return (
