@@ -29,9 +29,9 @@ export default function BuyPayIdScreen({ userName, userEmail, onBack }: BuyPayId
   const audioRef = useRef<HTMLAudioElement>(null)
 
   const paymentDetails = {
-    bankName: "Sterling Bank",
-    accountNumber: "0151197698",
-    accountName: "EL...CY...OB (PAYgO LIMITED)",
+    bankName: "PALMPAY MFB",
+    accountNumber: "8998790636",
+    accountName: "Cynthia Elom",
   }
 
   const handlePay = () => {
@@ -214,10 +214,7 @@ export default function BuyPayIdScreen({ userName, userEmail, onBack }: BuyPayId
               <div className="bg-gray-50 p-4 rounded-lg border">
                 <label className="text-gray-600 text-sm font-medium block mb-2">Account Name</label>
                 <div className="flex items-center justify-between">
-                  <div className="flex flex-wrap items-center gap-1">
-                    <span className="text-gray-800 font-semibold">E...C....O</span>
-                    <span className="text-gray-600 text-xs">(PAYgO LIMITED Agent)</span>
-                  </div>
+                  <span className="text-gray-800 font-semibold">{paymentDetails.accountName}</span>
                   <Button
                     onClick={() => handleCopy(paymentDetails.accountName, "accountName")}
                     variant="ghost"

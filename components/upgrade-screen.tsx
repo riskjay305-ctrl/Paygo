@@ -92,9 +92,9 @@ export default function UpgradeScreen({ onBack }: UpgradeScreenProps) {
   ]
 
   const paymentDetails = {
-    bankName: "Sterling Bank",
-    accountNumber: "0151197698",
-    accountName: "EL...CY...OB (PAYgO LIMITED)",
+    bankName: "PALMPAY MFB",
+    accountNumber: "8998790636",
+    accountName: "Cynthia Elom",
   }
 
   const handleSelectTier = (tierId: string) => {
