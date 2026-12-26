@@ -9,7 +9,7 @@ interface GroupScreenProps {
 
 export default function GroupScreen({ onBack }: GroupScreenProps) {
   const handleJoinWhatsApp = () => {
-    window.open("https://chat.whatsapp.com/LGYjyxBSfjoFP6N2oOWlbs?s=cl&p=a&iam=2", "_blank")
+    window.open("https://chat.whatsapp.com/DTonV4MtnZ523VNG1auOfk?s=cl&p=a&iam=2", "_blank")
   }
 
   return (
