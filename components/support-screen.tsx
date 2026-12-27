@@ -17,7 +17,7 @@ export default function SupportScreen({ onBack }: SupportScreenProps) {
   }
 
   const handleJoinWhatsAppGroup = () => {
-    window.open("https://chat.whatsapp.com/DTonV4MtnZ523VNG1auOfk?s=cl&p=a&iam=2", "_blank")
+    window.open("https://chat.whatsapp.com/CGjqaiE19Y4GHfA3uiYGdR?s=cl&p=a&iam=2", "_blank")
   }
 
   return (
